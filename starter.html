@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Starter Project — Live Editor</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* small page-specific tweaks */
+    header{background:#0b1220;color:#fff;padding:12px}
+    .container{display:flex;gap:12px;padding:12px;max-width:1100px;margin:12px auto}
+    .pane{flex:1;background:#fff;border-radius:8px;box-shadow:0 6px 18px rgba(2,6,23,0.06);overflow:hidden;display:flex;flex-direction:column}
+    .toolbar{display:flex;gap:8px;padding:10px;border-bottom:1px solid #eef2f7}
+    select,button{padding:8px;border-radius:6px;border:1px solid #e6e9ef;background:#fff}
+    textarea{flex:1;padding:12px;border:none;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,monospace;font-size:13px;resize:none}
+    iframe{flex:1;border:none}
+    .editor-row{display:flex;gap:8px;padding:8px}
+    .editor{flex:1;display:flex;flex-direction:column;min-height:220px}
+    .label{font-weight:600;color:#374151;margin-bottom:6px}
+    @media (max-width:900px){.container{flex-direction:column}}
+  </style>
+</head>
+<body>
+  <header>
+    <div style="max-width:1100px;margin:0 auto;display:flex;justify-content:space-between;align-items:center">
+      <div>Starter Project — Live Editor</div>
+      <div><a href="learn.html" style="color:#93c5fd;text-decoration:none">Back to guide</a></div>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="pane" style="min-width:360px">
+      <div class="toolbar">
+        <button id="runBtn">Run</button>
+        <button id="resetBtn">Reset</button>
+        <label style="display:flex;align-items:center;gap:8px;margin-left:6px"><input id="autorun" type="checkbox"> Auto‑run</label>
+        <select id="exampleSel"><option value="todo">To‑Do List (JS)</option><option value="hello">Simple Page</option></select>
+        <div style="margin-left:auto;display:flex;gap:8px"><button id="downloadBtn">Download</button></div>
+      </div>
+
+      <div style="padding:10px;overflow:auto">
+        <div class="editor-row">
+          <div class="editor">
+            <div class="label">HTML</div>
+            <textarea id="html" spellcheck="false"></textarea>
+          </div>
+        </div>
+
+        <div class="editor-row">
+          <div class="editor">
+            <div class="label">CSS</div>
+            <textarea id="css" spellcheck="false"></textarea>
+          </div>
+        </div>
+
+        <div class="editor-row">
+          <div class="editor">
+            <div class="label">JavaScript</div>
+            <textarea id="js" spellcheck="false"></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pane">
+      <div class="toolbar"><div style="font-weight:600;color:#374151">Live Preview</div></div>
+      <iframe id="preview" sandbox="allow-scripts allow-forms"></iframe>
+    </div>
+  </div>
+
+  <script>
+    const htmlEl = document.getElementById('html');
+    const cssEl = document.getElementById('css');
+    const jsEl = document.getElementById('js');
+    const preview = document.getElementById('preview');
+    const runBtn = document.getElementById('runBtn');
+    const resetBtn = document.getElementById('resetBtn');
+    const exampleSel = document.getElementById('exampleSel');
+
+    const examples = {
+      hello: {
+        html: '<!doctype html>\n<html>\n  <head><meta charset="utf-8"><title>Hello</title></head>\n  <body>\n    <h1>Hello, world!</h1>\n    <p>Edit this text and press Run.</p>\n  </body>\n</html>',
+        css: 'body{font-family:system-ui,Arial;background:#f8fafc;padding:20px}h1{color:#0f172a}',
+        js: "console.log('Hello from the editor');"
+      },
+
+      todo: {
+        html: '<!doctype html>\n<html>\n  <head><meta charset="utf-8"><title>Todo</title></head>\n  <body>\n    <h2>Simple To‑Do</h2>\n    <input id="item" placeholder="New item"> <button id="add">Add</button>\n    <ul id="list"></ul>\n  </body>\n</html>',
+        css: 'body{font-family:system-ui,Arial;padding:18px;background:#fff}h2{color:#0f172a}ul{padding-left:18px}',
+        js: "const add=document.getElementById('add');const item=document.getElementById('item');const list=document.getElementById('list');add.onclick=()=>{if(!item.value) return;const li=document.createElement('li');li.textContent=item.value;const rem=document.createElement('button');rem.textContent='Remove';rem.style.marginLeft='8px';rem.onclick=()=>li.remove();li.appendChild(rem);list.appendChild(li);item.value='';};"
+      }
+    };
+
+    function loadExample(key){
+      const ex = examples[key];
+      htmlEl.value = ex.html;
+      cssEl.value = ex.css;
+      jsEl.value = ex.js;
+      run();
+    }
+
+    function run(){
+      const src = `<!doctype html><html><head><meta charset="utf-8"><style>${cssEl.value}</style></head><body>${htmlEl.value}<script>${jsEl.value}<\/script></body></html>`;
+      preview.srcdoc = src;
+    }
+
+    // Auto-run and keyboard shortcut support
+    const autorunEl = document.getElementById('autorun');
+    autorunEl.addEventListener('change', ()=>{ if(autorunEl.checked) run(); });
+    htmlEl.addEventListener('input', ()=>{ if(autorunEl.checked) run(); });
+    cssEl.addEventListener('input', ()=>{ if(autorunEl.checked) run(); });
+    jsEl.addEventListener('input', ()=>{ if(autorunEl.checked) run(); });
+
+    // Ctrl/Cmd+Enter to run
+    [htmlEl, cssEl, jsEl].forEach(el=>el.addEventListener('keydown', e=>{
+      if((e.ctrlKey||e.metaKey) && e.key === 'Enter'){ e.preventDefault(); run(); }
+    }));
+
+    // Download combined single-file HTML
+    document.getElementById('downloadBtn').addEventListener('click', ()=>{
+      const content = `<!doctype html>\n<html>\n<head>\n<meta charset="utf-8">\n<style>\n${cssEl.value}\n</style>\n</head>\n<body>\n${htmlEl.value}\n<script>\n${jsEl.value}\n<\/script>\n</body>\n</html>`;
+      const blob = new Blob([content], {type:'text/html'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = 'project.html'; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+    });
+
+    function reset(){
+      loadExample(exampleSel.value);
+    }
+
+    runBtn.addEventListener('click', run);
+    resetBtn.addEventListener('click', reset);
+    exampleSel.addEventListener('change', ()=> loadExample(exampleSel.value));
+
+    // initialize
+    loadExample('todo');
+  </script>
+</body>
+</html>

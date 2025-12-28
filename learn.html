@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Learn to Code — Beginner Guide</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="site">
+    <header class="site-header">
+      <div class="brand">Beginner Coding Guide</div>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="learn.html">Learn</a>
+        <a href="starter.html">Try: Live Editor</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="site">
+        <h1>Learn to Code — A Friendly Beginner Guide</h1>
+        <p>Short, practical steps and interactive examples that show what to do and what not to do when you're starting to code.</p>
+      </div>
+    </section>
+
+    <main class="site">
+      <div class="grid">
+        <aside class="toc card" aria-label="Table of contents">
+          <strong>Contents</strong>
+          <div id="tocLinks"></div>
+          <div style="margin-top:12px" class="controls">
+            <button id="darkToggle" class="btn">Toggle dark</button>
+          </div>
+        </aside>
+        <div>
+          <div class="card">
+      <section id="what-is-coding">
+        <h2 class="section-title">What is coding?</h2>
+        <p>Coding (programming) is giving instructions to a computer so it can do tasks. You write those instructions in a programming language such as JavaScript, Python, or HTML/CSS for the web.</p>
+        <p class="small">Tip: Think of code as a recipe — it tells the computer what steps to take and in what order.</p>
+      </section>
+
+      <section id="get-started">
+        <h2 class="section-title">How to get started — quick path</h2>
+        <ol class="list">
+          <li>Pick a simple goal (build a calculator, a to-do list, or a personal webpage).</li>
+          <li>Choose one language — for the web start with HTML, CSS, and JavaScript.</li>
+          <li>Follow a short tutorial and build a tiny project (20–60 minutes).</li>
+          <li>Read documentation and experiment by changing code.</li>
+          <li>Share your work and repeat — small projects teach a lot.</li>
+        </ol>
+      </section>
+
+      <section id="dos">
+        <h2 class="section-title">What to do (Do's)</h2>
+        <div class="do">
+          <ul class="list">
+            <li>Start small — make tiny, working programs and iterate.</li>
+            <li>Practice regularly — short, consistent sessions beat long, rare ones.</li>
+            <li>Read docs and official guides — they are the authoritative source.</li>
+            <li>Use the console and debugger to inspect problems.</li>
+            <li>Break problems into smaller steps and test each step.</li>
+            <li>Learn version control basics (Git) to save progress and experiment safely.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="donts">
+        <h2 class="section-title">What not to do (Don'ts)</h2>
+        <div class="dont">
+          <ul class="list">
+            <li>Don't copy-paste code blindly — understand what it does first.</li>
+            <li>Don't try to learn everything at once — focus on one tool or concept.</li>
+            <li>Don't ignore errors — error messages usually tell you what's wrong.</li>
+            <li>Don't skip testing — run your code frequently as you change it.</li>
+            <li>Don't rely on memorization alone — learn how to find answers quickly.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="examples">
+        <h2 class="section-title">Short examples</h2>
+        <p>HTML (a simple page):</p>
+        <pre>&lt;!doctype html&gt;
+&lt;html&gt;
+  &lt;head&gt;&lt;title&gt;Hello&lt;/title&gt;&lt;/head&gt;
+  &lt;body&gt;&lt;h1&gt;Hi&lt;/h1&gt;&lt;/body&gt;
+&lt;/html&gt;</pre>
+
+        <p>JavaScript (log to console):</p>
+        <pre>console.log('Hello, world');</pre>
+
+        <p>Python (print text):</p>
+        <pre>print('Hello, world')</pre>
+      </section>
+
+      <section id="exercises">
+        <h2 class="section-title">Beginner exercises (20–60 minutes each)</h2>
+        <ul class="list">
+          <li>Build a personal webpage with your name, a photo, and links.</li>
+          <li>Create a to-do list where you can add and remove items (web: HTML+JS) — try it in the <a class="btn" href="starter.html">Live Editor</a>.</li>
+          <li>Write a small script that reads a list and prints the longest item (Python).</li>
+          <li>Try modifying a tutorial — change colors, text, or add a small feature.</li>
+        </ul>
+      </section>
+
+      <section id="resources">
+        <h2 class="section-title">Helpful resources</h2>
+        <div class="resource-list">
+          <a href="https://developer.mozilla.org/" target="_blank" rel="noopener">MDN Web Docs — Web fundamentals</a>
+          <a href="https://learnpython.org/" target="_blank" rel="noopener">Learn Python — Interactive tutorials</a>
+          <a href="https://freecodecamp.org/" target="_blank" rel="noopener">freeCodeCamp — Guided projects</a>
+          <a href="https://git-scm.com/docs" target="_blank" rel="noopener">Git docs — Version control basics</a>
+        </div>
+      </section>
+
+      <section id="next-steps">
+        <h2 class="section-title">Next steps</h2>
+        <p>If you'd like, I can:</p>
+        <ul class="list">
+          <li>Create a step-by-step HTML/CSS starter project you can edit locally.</li>
+          <li>Add interactive examples with editable code in the page.</li>
+          <li>Convert this into a small multi-page site with exercises and solutions.</li>
+        </ul>
+      </section>
+
+      <section id="quiz" class="card" style="margin-top:14px">
+        <h2 class="section-title">Quick quiz — check your understanding</h2>
+        <div class="quiz-question">
+          <div>1) Which language is best for building web page structure?</div>
+          <div class="quiz-options">
+            <button data-correct="true">HTML</button>
+            <button>Python</button>
+            <button>SQL</button>
+          </div>
+        </div>
+        <div class="quiz-question">
+          <div>2) Which is used to style a webpage?</div>
+          <div class="quiz-options">
+            <button>JavaScript</button>
+            <button data-correct="true">CSS</button>
+            <button>SQL</button>
+          </div>
+        </div>
+        <div class="quiz-question">
+          <div>3) Which tool helps track code changes and history?</div>
+          <div class="quiz-options">
+            <button>Node</button>
+            <button data-correct="true">Git</button>
+            <button>Docker</button>
+          </div>
+        </div>
+        <div style="margin-top:8px"><button id="checkQuiz" class="btn">Check answers</button> <span id="quizResult" class="small" style="margin-left:8px"></span></div>
+      </section>
+    </div>
+
+    <aside>
+      <div class="card">
+        <h3 class="section-title">Quick topics</h3>
+        <ul class="list">
+          <li><strong>Variables</strong> — store data: <code>x = 5</code></li>
+          <li><strong>Control flow</strong> — make decisions with <code>if/else</code>.</li>
+          <li><strong>Loops</strong> — repeat work with <code>for</code> or <code>while</code>.</li>
+          <li><strong>Functions</strong> — group reusable code into named blocks.</li>
+          <li><strong>Debugging</strong> — read errors, use console/inspect tools.</li>
+        </ul>
+        <div style="margin-top:10px"><a class="btn" href="starter.html">Open Live Editor</a></div>
+      </div>
+    </aside>
+    </div>
+
+    <footer class="site-footer">
+      <div class="small">Made for beginners • Editable • Want more lessons? Tell me which topic.</div>
+    </footer>
+  </main>
+</div>
+<script>
+// Build TOC from section titles
+document.addEventListener('DOMContentLoaded', ()=>{
+  const toc = document.getElementById('tocLinks');
+  const sections = document.querySelectorAll('main .card > section, main > section.card');
+  // fallback: gather h2 with id
+  const headers = document.querySelectorAll('h2.section-title');
+  headers.forEach(h=>{
+    const parent = h.closest('section');
+    if(!parent) return;
+    const id = parent.id || h.textContent.toLowerCase().replace(/[^a-z0-9]+/g,'-');
+    parent.id = id;
+    const a = document.createElement('a');
+    a.href = '#'+id;
+    a.innerText = h.textContent;
+    toc.appendChild(a);
+  });
+
+  // add copy buttons to pre blocks
+  document.querySelectorAll('pre').forEach(p=>{
+    const btn = document.createElement('button');
+    btn.className='copy-btn'; btn.innerText='Copy';
+    btn.addEventListener('click', async ()=>{
+      try{ await navigator.clipboard.writeText(p.innerText); btn.innerText='Copied'; setTimeout(()=>btn.innerText='Copy',1200);}catch(e){alert('Copy failed')}
+    });
+    p.style.paddingTop='36px';
+    p.appendChild(btn);
+  });
+
+  // Quiz interactions
+  document.querySelectorAll('.quiz-options').forEach(opts=>{
+    opts.addEventListener('click', e=>{
+      if(e.target.tagName!=='BUTTON') return;
+      const btns = opts.querySelectorAll('button');
+      btns.forEach(b=>b.classList.remove('selected'));
+      e.target.classList.add('selected');
+    });
+  });
+  document.getElementById('checkQuiz').addEventListener('click', ()=>{
+    const qs = document.querySelectorAll('.quiz-question');
+    let score=0; let total=qs.length;
+    qs.forEach(q=>{
+      const sel = q.querySelector('.quiz-options button.selected');
+      if(!sel) return;
+      if(sel.dataset.correct==='true'){ sel.classList.add('correct'); score++; } else { sel.classList.add('wrong'); }
+    });
+    const res = document.getElementById('quizResult');
+    res.innerText = `Score: ${score}/${total}`;
+  });
+
+  // Dark mode toggle
+  const darkBtn = document.getElementById('darkToggle');
+  const root = document.documentElement;
+  function applyDark(v){ if(v){root.classList.add('dark')} else {root.classList.remove('dark')} }
+  const saved = localStorage.getItem('dark') === '1'; applyDark(saved);
+  darkBtn.addEventListener('click', ()=>{ const now = !root.classList.contains('dark'); applyDark(now); localStorage.setItem('dark', now? '1':'0'); });
+});
+</script>
+</body>
+</html>
